@@ -1,0 +1,54 @@
+/* ---- AUTH STYLES (Login/Register/Profile) ---- */
+
+.auth-modal .modal { max-width: 450px; }
+.auth-modal input { width: 100%; padding: 12px; margin-bottom: 12px; border: 2px solid #eef2f6; border-radius: 8px; font-size: 14px; outline: none; transition: 0.2s; }
+.auth-modal input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+.auth-modal button.primary-btn { width: 100%; padding: 12px; border: none; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.auth-modal button.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99,102,241,0.3); }
+.auth-modal .toggle-link { color: #6366f1; cursor: pointer; font-weight: 600; text-decoration: underline; }
+.auth-modal .auth-error { color: #dc2626; font-size: 13px; margin-bottom: 10px; display: none; }
+.auth-modal .auth-msg { color: #16a34a; font-size: 13px; margin-bottom: 10px; display: none; }
+.auth-profile-info p { font-size: 15px; color: #4b5563; margin: 6px 0; }
+.auth-profile-info strong { color: #1a1a2e; }
+.auth-logout-btn { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #ef4444; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+.auth-logout-btn:hover { background: #dc2626; }
+
+/* Navbar Link Updates */
+#nav-login-link { display: inline-block; cursor: pointer; }
+#nav-profile-link { display: none; cursor: pointer; color: #6366f1 !important; font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 480px) {
+    .auth-modal .modal { padding: 16px; }
+}
+/* ---- HEADER BUTTONS (Login / Profile) ---- */
+#headerLoginBtn, #headerProfileBtn {
+    font-size: 14px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+#headerLoginBtn:hover, #headerProfileBtn:hover {
+    transform: scale(1.05);
+}
+/* ---- NEW WHEEL MODAL STYLES ---- */
+#newWheelModal .modal input, 
+#newWheelModal .modal textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 2px solid #eef2f6;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+}
+#newWheelModal .modal input:focus,
+#newWheelModal .modal textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}

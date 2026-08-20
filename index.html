@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎡 Wheel of Names | Random name picker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎡</text></svg>">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-left">
+                <h1>🎡 Wheel of Names</h1>
+                <span class="subtitle">| Random name picker</span>
+            </div>
+            <div class="header-actions">
+                <button class="hdr-btn" onclick="toggleSidebar()">☰
+                </button>
+                <!-- Login aur Profile ke liye header buttons -->
+                <button class="hdr-btn" id="headerLoginBtn" onclick="openAuthModal('login')" style="background:#5135f2; margin-left:8px;"> Login</button>
+                <button class="hdr-btn" id="headerProfileBtn" onclick="openAuthModal('profile')" style="display:none; margin-left:8px; background:#6366f1;">👤</button>
+            </div>
+        </header>
+
+        <!-- NAV -->
+        <nav class="nav-menu">
+            <div class="nav-scroll">
+                <a href="#" class="nav-link active" onclick="openModal('home')">🏠 Home</a>
+                <a href="#" class="nav-link" onclick="openModal('features')">✨ Features</a>
+                <a href="#" class="nav-link" onclick="openModal('random')">🎲 Random Picker</a>
+                <a href="#" class="nav-link" onclick="openModal('classroom')">📚 Classroom</a>
+                <a href="#" class="nav-link" onclick="openModal('giveaway')">🎁 Giveaway</a>
+                <a href="#" class="nav-link" onclick="openModal('meetings')">🤝 Meetings</a>
+                <a href="#" class="nav-link" onclick="openModal('games')">🎮 Games</a>
+                <a href="#" class="nav-link" onclick="openModal('dinner')">🍕 Dinner</a>
+                <a href="#" class="nav-link" onclick="openModal('todo')">✅ To-Do</a>
+                <a href="#" class="nav-link" onclick="openModal('party')">🎉 Party</a>
+                <a href="#" class="nav-link" onclick="openModal('streaming')">📺 Streaming</a>
+                <a href="#" class="nav-link" onclick="openModal('more')">More ▼</a>
+            </div>
+        </nav>
+
+        <!-- SIDEBAR OVERLAY -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- SIDEBAR PANEL -->
+        <div class="sidebar-panel" id="sidebarPanel">
+            <div class="sidebar-header">
+                <h3> Menu</h3>
+                <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+            </div>
+            <div class="sidebar-section">
+                <h4>📁 Actions</h4>
+                <div class="sidebar-item" onclick="openModal('new');toggleSidebar()">
+                    📄 New
+                </div>
+                <div class="sidebar-item" onclick="openModal('open');toggleSidebar()">
+                    📂 Open
+                </div>
+                <div class="sidebar-item" onclick="saveData();toggleSidebar()">
+                    💾 Save
+                </div>
+                <div class="sidebar-item" onclick="openModal('share');toggleSidebar()">
+                    🔗 Share
+                </div>
+                <div class="sidebar-item" onclick="openModal('gallery');toggleSidebar()">
+                    🖼️ Gallery
+                </div>
+                <div class="sidebar-item" onclick="toggleFullscreen();toggleSidebar()">
+                    ⛶ Fullscreen
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h4>🎨 Customize</h4>
+                <div class="sidebar-item" onclick="openModal('customize');toggleSidebar()">
+                    ⚙️ Customize
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h4>📊 Data</h4>
+                <div class="sidebar-item" onclick="openModal('import');toggleSidebar()">
+                    📊 Import Google spreadsheet
+                </div>
+                <div class="sidebar-item" onclick="openModal('account');toggleSidebar()">
+                    👤 My account
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h4>💾 Save & Share</h4>
+                <div class="sidebar-item" onclick="saveData();toggleSidebar()">
+                    💾 Save to Device
+                </div>
+                <div class="sidebar-item" onclick="openModal('share');toggleSidebar()">
+                    🔗 Generate Share Link
+                </div>
+                <div class="sidebar-item" onclick="exportPng();toggleSidebar()">
+                    🖼️ Export as PNG
+                </div>
+                <div class="sidebar-item" onclick="importJson();toggleSidebar()">
+                    📂 Import from JSON
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h4>⚙️ Settings</h4>
+                <div class="sidebar-item" onclick="openModal('preferences');toggleSidebar()">
+                    ⚙️ Preferences
+                </div>
+                <div class="sidebar-item" onclick="openModal('language');toggleSidebar()">
+                    🌐 Language
+                </div>
+                <div class="sidebar-item" onclick="openModal('feedback');toggleSidebar()">
+                    💬 Feedback
+                </div>
+                <div class="sidebar-item" onclick="openModal('faq');toggleSidebar()">
+                    ❓ FAQ
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="main">
+            <div class="left-col">
+                <!-- WHEEL TABS -->
+                <div class="wheel-tabs-container">
+                    <div class="wheel-tabs" id="wheelTabs"></div>
+                    <button class="add-wheel-tab-btn" onclick="addNewWheelTab()">+ Add wheel</button>
+                </div>
+
+                <!-- WHEEL -->
+                <div class="wheel-wrapper">
+                    <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                    <button class="spin-btn" id="spinBtn" onclick="spinWheel()">spin</button>
+                </div>
+
+                <!-- STATS BAR -->
+                <div class="stats-bar">
+                    <span>📋 Entries: <strong id="entryCount">7</strong></span>
+                    <span>🔄 Spins: <strong id="spinCount">0</strong></span>
+                    <span class="winner-badge" id="winnerBadge">🏆 Winner: —</span>
+                    <div class="auto-remove-wrap">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoRemoveWinner" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="toggle-label">🗑️ Auto-remove</span>
+                    </div>
+                </div>
+
+                <!-- RESULT BANNER -->
+                <div class="result-banner" id="resultBanner"></div>
+
+                <!-- ENTRIES -->
+                <div class="entries-section">
+                    <div class="entries-header">
+                        <h3>📝 Entries <span class="count" id="entriesCountBadge">7</span></h3>
+                        <div class="entries-actions">
+                            <button onclick="shuffleEntries()">🔀 Shuffle</button>
+                            <button onclick="sortEntries()">🔤 Sort</button>
+                            <button class="danger" onclick="clearEntries()">✕ Clear</button>
+                        </div>
+                    </div>
+                    <div class="entry-input-row">
+                        <input type="text" id="entryInput" placeholder="Add name..." autocomplete="off" />
+                    <button class="primary" onclick="addEntry()">+ Add</button>
+                </div>
+                <div class="entry-list" id="entryList"></div>
+                <details class="advanced-toggle">
+                    <summary>▼ Advanced</summary>
+                    <div class="advanced-actions">
+                        <button onclick="openModal('import')">📊 Import Google spreadsheet</button>
+                        <button onclick="alert('➕ Add new wheel coming soon!')">➕ Add wheel</button>
+                    </div>
+                </details>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <!-- What is -->
+                <div class="footer-box full-width">
+                    <h2>🎯 What is the wheel spinner for?</h2>
+                    <p>
+                        Every day we hear from people who use our website in new ways:
+                    </p>
+                    <ul class="big-list">
+                        <li><strong>Random name picker in the classroom</strong> — pick which student will answer the next question.</li>
+                        <li><strong>If you are a retailer</strong>, spin the wheel to pick which loyal customer will get the monthly giveaway.</li>
+                        <li><strong>When you give a presentation</strong>, use the wheel spinner to pick a lucky winner among the attendees who turned in the survey.</li>
+                        <li><strong>Random name picker at work</strong> — in your daily standup meeting at work, randomize who speaks first.</li>
+                        <li><strong>If you are overwhelmed by your to do items</strong>, put them on a wheel and spin to find which one to start with.</li>
+                        <li><strong>Lucky draw name picker at a party</strong> — put all your friends' names on the wheel and spin to pick who will go first in a game.</li>
+                        <li><strong>If you can't agree on what to have for dinner</strong>, put the alternatives on the wheel and spin.</li>
+                    </ul>
+                </div>
+
+                <!-- How to use -->
+                <div class="footer-box half-width">
+                    <h2>📖 How to use the wheel spinner</h2>
+                    <p>
+                        It's easy: type in your entries in the textbox to the right of the wheel, then click the wheel to spin it and get a random winner. To make the wheel your own by customizing the colors, sounds, and spin time, click Customize at the top of the page.
+                    </p>
+                    <a href="#" class="footer-link">▶ Video reviews and tutorials by users</a>
+                </div>
+
+                <!-- Activity -->
+                <div class="footer-box half-width">
+                    <h2>📊 Activity in 2026</h2>
+                    <div class="stat-big">
+                        <div class="stat-item">
+                            <span class="num" id="liveSpins">0</span>
+                            <span class="label">Wheel spins</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="num" id="liveHours">0</span>
+                            <span class="label">Hours of spinning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="footer-box full-width">
+                    <h2>✨ Wheel features</h2>
+                    <p>
+                        We aim to provide the most flexible and easy-to-use wheel spinner on the web. All our premium features are 100% free, without any paywalls.
+                    </p>
+                    <ul class="big-list two-col">
+                        <li><strong>🎵 Rich audio library:</strong> Choose from 150+ music tracks and sound effects to set the mood, whether you need high-octane suspense or a professional, polished atmosphere. All fully licensed so you can use them in any setting.</li>
+                        <li><strong>🔄 Multi-wheel management:</strong> Handle multiple wheels on the same page, allowing for complex raffles or multi-stage games in a single session.</li>
+                        <li><strong>⚖️ Weighted wheels:</strong> Use weights for entries to optionally set the size of each segment, making some outcomes more likely than others.</li>
+                        <li><strong>🔗 Instant sharing:</strong> Once you've built your wheel, generate a short link to share it with your audience.</li>
+                        <li><strong>🎨 Your own visuals:</strong> Make the wheel your own by adding a custom wheel center logo, choosing your wheel background image, or adjusting the color theme to match your brand or event.</li>
+                        <li><strong>🖼️ Millions of images:</strong> Upload your own photos or search the integrated Unsplash gallery of millions of high-resolution images to find the perfect look for your wheel.</li>
+                        <li><strong>🔒 Privacy-first storage:</strong> Save wheels to the cloud for easy access from any device, or save them locally on your machine for maximum privacy and offline control.</li>
+                        <li><strong>⚡ Authentic physics:</strong> We don't use simple random math scripts. Instead, our wheel mimics the feel of a physical spinning wheel for an authentic, professional, and statistically random result.</li>
+                        <li><strong>👥 Built for large groups:</strong> Need to spin for thousands of names? Our wheel handles massive lists without slowing down, keeping every result 100% random. Plus, you can import your data instantly from Google Sheets.</li>
+                        <li><strong>🌍 Global localization:</strong> Access the tool in your native language. Our interface is fully localized and available in 65 languages.</li>
+                    </ul>
+                </div>
+
+                <!-- Is my data private -->
+                <div class="footer-box half-width">
+                    <h2>🔒 Is my data private?</h2>
+                    <p>
+                        We are committed to protecting and respecting your privacy and the security of your data. We comply with GDPR, CCPA, SB 190, SB 1392, and we closely monitor changes to them. We follow industry best practices for data encryption and backups.
+                    </p>
+                    <a href="#" class="footer-link">🔒 How we safeguard your privacy →</a>
+                </div>
+
+                <!-- Can I close ads -->
+                <div class="footer-box half-width">
+                    <h2>❓ Can I close the ads?</h2>
+                    <p>
+                        We rely on ads to keep the website free for everyone. However, we show fewer ads than most other websites, and allow you to easily close all ads for the duration of your session. Simply press the x next to "Close ads" above the ads, and they go away.
+                    </p>
+                    <a href="#" class="footer-link">📋 Ads policy →</a>
+                </div>
+
+                <!-- OBS -->
+                <div class="footer-box half-width">
+                    <h2>🎮 Can I use the wheel in OBS or Streamlabs?</h2>
+                    <p>
+                        Yes! You can add the wheel as a browser source in streaming software. Go to the streaming control panel to manage the wheel for your broadcast.
+                    </p>
+                    <div class="tag-group">
+                        <span>🎮 In-game challenges</span>
+                        <span>⚔️ Character builds</span>
+                        <span>🎁 Viewer giveaways</span>
+                    </div>
+                </div>
+
+                <!-- Is wheel random -->
+                <div class="footer-box half-width">
+                    <h2>🎯 Is the wheel truly random?</h2>
+                    <p>
+                        Yes, but don't just take our word for it. We are so confident in our code that we built a tool to let you prove it yourself. You can run 10,000 spins in seconds and see the results.
+                    </p>
+                    <button onclick="run10000Spins()" class="run-btn">▶ Run 10,000 Spins</button>
+                    <div class="random-box">
+                        <h3>How We Guarantee Randomness:</h3>
+                        <p>
+                            To ensure genuinely unpredictable results, this site does not use the standard <code>Math.random()</code> function. Instead, the wheel's physics are driven by <code>crypto.getRandomValues()</code>, a specialized, high-security function built into modern web browsers. This cryptographically secure function uses high-entropy sources from your operating system, like hardware timings, mouse movements, and keyboard delays, to generate truly unpredictable results.
+                        </p>
+                        <p>
+                            This secure random number isn't just used to pick a winner from a list. It's used within the physics simulation of the wheel, ensuring the outcome is genuinely random and impossible to predict.
+                        </p>
+                        <h3>How Come I Got the Same Result Twice?</h3>
+                        <p>
+                            This is a great question, and it's actually a normal part of true randomness. Think of it like flipping a fair coin. It's entirely possible to get "Heads" three times in a row. Each spin of the wheel is a completely new, independent event. Past results have <strong>zero influence</strong> on the next outcome.
+                        </p>
+                        <p>
+                            If you want to make sure that a winner doesn't get picked again, remove the winner after each spin by clicking the <strong>Remove button</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ===== INFO ===== -->
+                <div class="footer-box half-width">
+                    <h2>ℹ️ About This Wheel</h2>
+                    <div class="info-items">
+                        <div>
+                            <strong>🔒 True Randomness</strong><br>Uses <code>crypto.getRandomValues()</code> – a cryptographically secure generator that draws entropy from your device's hardware, mouse movements, and timings. Every spin is genuinely unpredictable.
+                        </div>
+                        <div>
+                            <strong>🔄 10,000 Spin Simulation</strong><br>Run the test yourself to see the distribution. The button below simulates 10,000 spins instantly.
+                        </div>
+                        <div>
+                            <strong>📊 Privacy First</strong><br>Fully compliant with <strong>GDPR</strong> and <strong>CCPA</strong>. Your data never leaves your device unless you explicitly save or share it.
+                        </div>
+                        <div>
+                            <strong>🌍 65 Languages</strong><br>Localized interface to serve users around the globe. Choose your preferred language in Settings.
+                        </div>
+                    </div>
+                    <button onclick="run10000Spins()" class="run-btn" style="margin-top:10px;">▶ Run 10,000 Spins</button>
+                </div>
+
+                <!-- ===== CONTACT ===== -->
+                <div class="footer-box half-width contact-section">
+                    <h2>📬 Contact Us</h2>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <span class="contact-icon">📸</span>
+                            <span class="contact-label">Instagram</span>
+                            <a href="https://instagram.com/__prahalad_kmt__" target="_blank" class="contact-link">@__prahalad_kmt__</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <span class="contact-label">Email</span>
+                            <a href="mailto:prahalad773767@gmail.com" class="contact-link">prahalad773767@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">💬</span>
+                            <span class="contact-label">Discord</span>
+                            <a href="https://discord.gg/9CxPCXHc" target="_blank" class="contact-link">Join Discord Server</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOOTER BOTTOM -->
+                <div class="footer-bottom">
+                    <div class="footer-bottom-left">
+                        <span>🎡 wheelofnames.com</span>
+                        <span class="sep">|</span>
+                        <span>Version 423 New! Changelog</span>
+                    </div>
+                    <div class="footer-bottom-right">
+                        <a href="#">About</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Contact</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Advertising</a>
+                        <a href="#">Newsletter</a>
+                        <a href="#">Subscriptions</a>
+                        <a href="#">Site Map</a>
+                        <a href="#" onclick="openModal('privacy')">Privacy Policy</a>
+                        <a href="#" onclick="openModal('terms')">Terms & Conditions</a>
+                    </div>
+                </div>
+
+                <!-- COPYRIGHT -->
+                <div class="footer-copyright">
+                    <p>
+                        © 2026 Wheel of Names. All rights reserved. Use of this website constitutes acceptance of our Terms of Service and Privacy Policy and Cookie Statement. The material on this site may not be reproduced, distributed, transmitted, cached or otherwise used, except with the prior written permission of Wheel of Names.
+                    </p>
+                    <div class="privacy-links">
+                        <a href="#">Privacy Information</a>
+                        <span class="sep">|</span>
+                        <span>India ▼</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <div class="sidebar-desktop"></div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalContent">
+        <div class="modal-header">
+            <h2 id="modalTitle">Title</h2>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- ============================================================
+    EXTERNAL SCRIPTS
+    ============================================================ -->
+<script src="js/wheel.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/app.js"></script>
+
+<!-- ============================================================
+    AUTH MODALS
+    ============================================================ -->
+<div class="auth-modal modal-overlay" id="loginModal">
+    <div class="modal" style="max-width:420px;">
+        <div class="modal-header">
+            <h2>🔐 Login</h2>
+            <button class="modal-close" onclick="closeAuthModals()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div id="loginError" class="auth-error">
+                Invalid credentials
+            </div>
+            <div id="loginMsg" class="auth-msg">
+                Success!
+            </div>
+            <input type="email" id="loginEmail" placeholder="Email Address" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button class="primary-btn" onclick="handleLogin()">Login</button>
+            <p style="text-align:center; margin-top:15px; font-size:14px; color:#6b7280;">
+                Don't have an account? <span class="toggle-link" onclick="switchAuthModal('register')">Register here</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="auth-modal modal-overlay" id="registerModal">
+    <div class="modal" style="max-width:420px;">
+        <div class="modal-header">
+            <h2>📝 Register</h2>
+            <button class="modal-close" onclick="closeAuthModals()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div id="regError" class="auth-error">
+                Error
+            </div>
+            <div id="regMsg" class="auth-msg">
+                Account created!
+            </div>
+            <input type="text" id="regName" placeholder="Full Name" required>
+            <input type="email" id="regEmail" placeholder="Email Address" required>
+            <input type="password" id="regPassword" placeholder="Password (min 6 chars)" required>
+            <button class="primary-btn" onclick="handleRegister()">Create Account</button>
+            <p style="text-align:center; margin-top:15px; font-size:14px; color:#6b7280;">
+                Already have an account? <span class="toggle-link" onclick="switchAuthModal('login')">Login here</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="auth-modal modal-overlay" id="profileModal">
+    <div class="modal" style="max-width:420px;">
+        <div class="modal-header">
+            <h2>👤 My Profile</h2>
+            <button class="modal-close" onclick="closeAuthModals()">✕</button>
+        </div>
+        <div class="modal-body auth-profile-info">
+            <div id="profileError" class="auth-error">
+                Error loading profile
+            </div>
+            <p>
+                <strong>Name:</strong> <span id="profileName">-</span>
+            </p>
+            <p>
+                <strong>Email:</strong> <span id="profileEmail">-</span>
+            </p>
+            <button class="auth-logout-btn" onclick="handleLogout()">🚪 Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="auth-modal modal-overlay" id="newWheelModal">
+    <div class="modal" style="max-width:420px;">
+        <div class="modal-header">
+            <h2>➕ Add New Wheel</h2>
+            <button class="modal-close" onclick="closeNewWheelModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div id="newWheelError" class="auth-error" style="display:none;">
+                Please fill the name!
+            </div>
+            <input type="text" id="newWheelName" placeholder="Enter Wheel Name (e.g. Dinner)" style="width:100%; padding:12px; margin-bottom:12px; border:2px solid #eef2f6; border-radius:8px; font-size:14px; outline:none;">
+            <textarea id="newWheelEntries" placeholder="Enter entries (comma separated, e.g. Pizza, Burger, Salad)" style="width:100%; padding:12px; height:80px; border:2px solid #eef2f6; border-radius:8px; font-size:14px; outline:none;"></textarea>
+            <button class="primary-btn" onclick="createNewWheel()" style="width:100%; padding:12px; border:none; border-radius:8px; background:linear-gradient(135deg, #6366f1, #8b5cf6); color:#fff; font-size:15px; font-weight:600; cursor:pointer;">Create Wheel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+    AUTH JAVASCRIPT (LOGIN, REGISTER, PROFILE) + NEW WHEEL FUNCTIONS
+    ============================================================ -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navScroll = document.querySelector('.nav-scroll');
+        if (navScroll) {
+            const loginLi = document.createElement('a');
+            loginLi.href = '#';
+            loginLi.id = 'nav-login-link';
+            loginLi.className = 'nav-link';
+            loginLi.innerHTML = '🔑 Login';
+            loginLi.onclick = (e) => {
+                e.preventDefault(); openAuthModal('login');
+            };
+            navScroll.appendChild(loginLi);
+
+            const profileLi = document.createElement('a');
+            profileLi.href = '#';
+            profileLi.id = 'nav-profile-link';
+            profileLi.className = 'nav-link';
+            profileLi.innerHTML = '👤 Profile';
+            profileLi.onclick = (e) => {
+                e.preventDefault(); openAuthModal('profile');
+            };
+            navScroll.appendChild(profileLi);
+        }
+        checkAuthStatus();
+    });
+
+    function closeAuthModals() {
+        document.getElementById('loginModal').classList.remove('open');
+        document.getElementById('registerModal').classList.remove('open');
+        document.getElementById('profileModal').classList.remove('open');
+        document.getElementById('loginError').style.display = 'none';
+        document.getElementById('regError').style.display = 'none';
+        document.getElementById('profileError').style.display = 'none';
+    }
+
+    function openAuthModal(type) {
+        closeAuthModals();
+        if (type === 'login') document.getElementById('loginModal').classList.add('open');
+        else if (type === 'register') document.getElementById('registerModal').classList.add('open');
+        else if (type === 'profile') {
+            if (localStorage.getItem('token')) {
+                document.getElementById('profileModal').classList.add('open');
+                loadProfile();
+            } else {
+                alert('Please login first!');
+                openAuthModal('login');
+            }
+        }
+    }
+
+    function switchAuthModal(type) {
+        closeAuthModals();
+        openAuthModal(type);
+    }
+
+    const API_URL = 'https://wheel-backend-vf5x.onrender.com/api/users';
+
+    async function handleLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass = document.getElementById('loginPassword').value.trim();
+        if (!email || !pass) {
+            showAuthError('loginError', 'Please fill all fields'); return;
+        }
+        try {
+            const res = await fetch(`${API_URL}/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email, password: pass
+                })
+            });
+            const data = await res.json();
+            if (res.ok && data.token) {
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userName', data.user.name);
+                localStorage.setItem('userEmail', data.user.email);
+                closeAuthModals();
+                checkAuthStatus();
+                showToast('✅ Welcome, ' + data.user.name + '!');
+            } else {
+                showAuthError('loginError', data.msg || 'Invalid credentials');
+            }
+        } catch(e) {
+            showAuthError('loginError', 'Server connection error. Is backend running?');
+        }
+    }
+
+    async function handleRegister() {
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const pass = document.getElementById('regPassword').value.trim();
+        if (!name || !email || !pass) {
+            showAuthError('regError', 'Please fill all fields'); return;
+        }
+        if (pass.length < 6) {
+            showAuthError('regError', 'Password must be at least 6 characters'); return;
+        }
+        try {
+            const res = await fetch(`${API_URL}/register`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name, email, password: pass
+                })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showAuthMsg('regMsg', '✅ Account created! Please login.');
+                setTimeout(() => switchAuthModal('login'), 1500);
+            } else {
+                showAuthError('regError', data.msg || 'Registration failed');
+            }
+        } catch(e) {
+            showAuthError('regError', 'Server connection error.');
+        }
+    }
+
+    async function loadProfile() {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        try {
+            const res = await fetch(`${API_URL}/profile`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const data = await res.json();
+            if (res.ok) {
+                document.getElementById('profileName').innerText = data.name || 'User';
+                document.getElementById('profileEmail').innerText = data.email || 'Email';
+                localStorage.setItem('userName', data.name);
+                localStorage.setItem('userEmail', data.email);
+            } else {
+                document.getElementById('profileError').innerText = data.msg || 'Error loading profile';
+                document.getElementById('profileError').style.display = 'block';
+            }
+        } catch(e) {
+            document.getElementById('profileError').innerText = 'Network error';
+            document.getElementById('profileError').style.display = 'block';
+        }
+    }
+
+    function handleLogout() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userEmail');
+            closeAuthModals();
+            checkAuthStatus();
+            showToast('👋 Logged out successfully!');
+        }
+    }
+
+    function checkAuthStatus() {
+        const token = localStorage.getItem('token');
+        const loginLink = document.getElementById('nav-login-link');
+        const profileLink = document.getElementById('nav-profile-link');
+        const headerLogin = document.getElementById('headerLoginBtn');
+        const headerProfile = document.getElementById('headerProfileBtn');
+
+        if (token) {
+            if (loginLink) loginLink.style.display = 'none';
+            if (profileLink) profileLink.style.display = 'inline-block';
+            if (headerLogin) headerLogin.style.display = 'none';
+            if (headerProfile) headerProfile.style.display = 'inline-block';
+        } else {
+            if (loginLink) loginLink.style.display = 'inline-block';
+            if (profileLink) profileLink.style.display = 'none';
+            if (headerLogin) headerLogin.style.display = 'inline-block';
+            if (headerProfile) headerProfile.style.display = 'none';
+        }
+    }
+
+    function showAuthError(id, msg) {
+        const el = document.getElementById(id);
+        el.innerText = msg;
+        el.style.display = 'block';
+        setTimeout(() => el.style.display = 'none', 4000);
+    }
+    function showAuthMsg(id, msg) {
+        const el = document.getElementById(id);
+        el.innerText = msg;
+        el.style.display = 'block';
+        setTimeout(() => el.style.display = 'none', 4000);
+    }
+
+    function showToast(msg) {
+        let toast = document.getElementById('toastMsg');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'toastMsg';
+            toast.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#16a34a; color:white; padding:12px 24px; border-radius:10px; font-size:16px; font-weight:600; z-index:99999; box-shadow:0 4px 20px rgba(0,0,0,0.2); transition: all 0.3s ease; opacity:0;';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+        }, 3000);
+    }
+
+    document.querySelectorAll('.auth-modal').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) closeAuthModals();
+        });
+    });
+
+    function openNewWheelModal() {
+        document.getElementById('newWheelModal').classList.add('open');
+    }
+    function closeNewWheelModal() {
+        document.getElementById('newWheelModal').classList.remove('open');
+        document.getElementById('newWheelError').style.display = 'none';
+    }
+
+    function renderTabs() {
+        const container = document.getElementById('wheelTabs');
+        if (!container) return;
+        container.innerHTML = '';
+        if (typeof allWheels === 'undefined') return;
+        allWheels.forEach((w) => {
+            const tab = document.createElement('div');
+            tab.className = 'wheel-tab' + (w.id === currentWheelId ? ' active': '');
+            tab.innerHTML = `${w.name} ${allWheels.length > 1 ? `<span class="del-tab" onclick="event.stopPropagation(); removeWheel(${w.id})">✕</span>`: ''}`;
+            tab.onclick = () => switchWheel(w.id);
+            container.appendChild(tab);
+        });
+    }
+
+    function addNewWheelTab() {
+        const name = prompt("Enter new wheel name:", "Wheel " + (allWheels.length + 1));
+        if (!name) return;
+        const newWheel = {
+            id: Date.now(),
+            name: name,
+            entries: ['Please',
+                'khjbk'],
+            colors: ['#4ECDC4',
+                '#FF6B6B']
+        };
+        allWheels.push(newWheel);
+        currentWheelId = newWheel.id;
+        loadWheelData();
+        renderTabs();
+        renderEntries();
+        drawWheel();
+    }
+
+    function removeWheel(id) {
+        if (allWheels.length <= 1) return alert("At least one wheel required!");
+        if (!confirm("Delete this wheel?")) return;
+        allWheels = allWheels.filter(w => w.id !== id);
+        if (currentWheelId === id) currentWheelId = allWheels[0].id;
+        loadWheelData();
+        renderTabs();
+        renderEntries();
+        drawWheel();
+    }
+
+    function switchWheel(id) {
+        currentWheelId = id;
+        loadWheelData();
+        renderTabs();
+        renderEntries();
+        drawWheel();
+    }
+
+    function createNewWheel() {
+        const name = document.getElementById('newWheelName').value.trim();
+        const entriesStr = document.getElementById('newWheelEntries').value.trim();
+        if (!name || !entriesStr) {
+            document.getElementById('newWheelError').style.display = 'block'; return;
+        }
+        const newEntries = entriesStr.split(',').map(e => e.trim()).filter(e => e.length > 0);
+        if (newEntries.length < 2) {
+            document.getElementById('newWheelError').innerText = "Add at least 2 entries!";
+            document.getElementById('newWheelError').style.display = 'block';
+            return;
+        }
+        const newWheel = {
+            id: Date.now(),
+            name: name,
+            entries: newEntries,
+            colors: ['#4ECDC4',
+                '#FF6B6B',
+                '#45B7D1']
+        };
+        allWheels.push(newWheel);
+        currentWheelId = newWheel.id;
+        localStorage.setItem('wheelData', JSON.stringify(allWheels));
+        renderTabs();
+        loadWheelData();
+        renderEntries();
+        drawWheel();
+        closeNewWheelModal();
+        showToast('✅ New wheel "' + name + '" created!');
+    }
+
+    function saveCustomizeSettings() {
+        const soundEnabled = document.getElementById('soundToggle')?.checked ?? true;
+        const tickEnabled = document.getElementById('tickToggle')?.checked ?? true;
+        localStorage.setItem('soundEnabled', soundEnabled);
+        localStorage.setItem('tickEnabled', tickEnabled);
+
+        const selectedTime = document.querySelector('.radio-group .radio-btn.active')?.innerText || '10';
+        const spinTime = parseInt(selectedTime) * 1000;
+        localStorage.setItem('spinDuration', spinTime);
+
+        const selectedMax = document.querySelector('.customize-group .radio-group .radio-btn.active')?.innerText || '100';
+        const maxVisible = parseInt(selectedMax);
+        window.maxNamesVisible = maxVisible;
+        localStorage.setItem('maxNamesVisible', maxVisible);
+
+        if (typeof drawWheel === 'function') drawWheel();
+        if (typeof renderEntries === 'function') renderEntries();
+        closeModal();
+        showToast('✅ Customize settings saved!');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const customizeModal = document.getElementById('modalContent');
+        if (customizeModal) {
+            const observer = new MutationObserver(() => {
+                if (customizeModal.style.display !== 'none' && customizeModal.innerHTML.includes('Customize')) {
+                    const okBtn = customizeModal.querySelector('.ok-btn');
+                    if (okBtn) {
+                        okBtn.onclick = saveCustomizeSettings;
+                    }
+                }
+            });
+            observer.observe(customizeModal,
+                {
+                    attributes: true,
+                    attributeFilter: ['style']
+                });
+        }
+        const savedMax = localStorage.getItem('maxNamesVisible');
+        if (savedMax) window.maxNamesVisible = parseInt(savedMax);
+    });
+</script>
+</body>
+</html>
